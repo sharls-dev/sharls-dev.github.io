@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="calculatrice.css">
+</head>
+<body>
+
+    <a href="index.html" class="retour">← Retour au portfolio</a>
+
+    <main class="calculatrice">
+        <div class="ecran" id="ecran">0</div>
+
+        <div class="touches" id="touches">
+            <button class="touche special" data-action="effacer">C</button>
+            <button class="touche special" data-action="supprimer">⌫</button>
+            <button class="touche operateur" data-operateur="/">÷</button>
+            <button class="touche operateur" data-operateur="*">×</button>
+
+            <button class="touche" data-chiffre="7">7</button>
+            <button class="touche" data-chiffre="8">8</button>
+            <button class="touche" data-chiffre="9">9</button>
+            <button class="touche operateur" data-operateur="-">−</button>
+
+            <button class="touche" data-chiffre="4">4</button>
+            <button class="touche" data-chiffre="5">5</button>
+            <button class="touche" data-chiffre="6">6</button>
+            <button class="touche operateur" data-operateur="+">+</button>
+
+            <button class="touche" data-chiffre="1">1</button>
+            <button class="touche" data-chiffre="2">2</button>
+            <button class="touche" data-chiffre="3">3</button>
+            <button class="touche egal" data-action="egal">=</button>
+
+            <button class="touche zero" data-chiffre="0">0</button>
+            <button class="touche" data-action="point">,</button>
+        </div>
+    </main>
+
+    <script src="calculatrice.js"></script>
+</body>
+</html>

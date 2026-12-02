@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+.retour {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.calculatrice {
+    width: 100%;
+    max-width: 340px;
+    padding: 20px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+}
+
+.ecran {
+    margin-bottom: 20px;
+    padding: 20px 15px;
+    min-height: 80px;
+    text-align: right;
+    font-size: 36px;
+    word-break: break-all;
+    background-color: #0f172a;
+    border-radius: 12px;
+}
+
+.touches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.touche {
+    padding: 18px 0;
+    font-size: 22px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: #334155;
+    color: #f1f5f9;
+    transition: 0.2s;
+}
+
+.touche:hover {
+    filter: brightness(1.2);
+}
+
+.touche:active {
+    transform: scale(0.95);
+}
+
+.special {
+    background-color: #475569;
+}
+
+.operateur {
+    background-color: #6366f1;
+}
+
+.egal {
+    grid-column: 4;
+    grid-row: 4 / span 2;
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+.zero {
+    grid-column: span 2;
+}
