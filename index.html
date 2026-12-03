@@ -3,141 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Charles Kouassi, étudiant en informatique qui apprend à coder depuis son téléphone.">
-    <title>Charles Kouassi | Étudiant en informatique</title>
+    <meta name="description" content="Portfolio de Charles Kouassi (sharlDev), développeur en première année d'informatique codant depuis son téléphone avec Acode.">
+    <title>sharlDev | Charles Kouassi — Développeur Web</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        <nav class="nav">
-            <a href="#accueil" class="logo">Sharl's Dev</a>
-            <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Navigation principale">
+            <a href="#accueil" class="logo">
+                <span class="logo-badge">&lt;/&gt;</span>
+                <span>sharl<span class="accent-gold">Dev</span></span>
+            </a>
+
+            <button
+                type="button"
+                class="menu-btn"
+                id="menu-btn"
+                aria-label="Ouvrir le menu de navigation"
+                aria-expanded="false"
+                aria-controls="nav-links">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+
             <ul class="nav-links" id="nav-links">
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#projets">Projets</a></li>
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#apropos" class="nav-link">À propos</a></li>
+                <li><a href="#services" class="nav-link">Services & Projets</a></li>
                 <li><a href="#contact" class="nav-cta">Me contacter</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- ACCUEIL -->
-        <section class="hero" id="accueil">
-            <div class="hero-text">
-                <h1>Je code mes premiers projets depuis mon téléphone.</h1>
-                <p class="hero-sub">
-                    Salut, moi c'est Charles. Je suis étudiant en première année d'informatique
-                    et je construis mes sites web ligne après ligne, sans ordinateur.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projets" class="btn btn-main">Voir mes projets</a>
-                    <a href="#contact" class="btn btn-ghost">Me contacter</a>
+        <section class="hero section" id="accueil">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="badge">
+                        <span class="pulse-dot"></span>
+                        Étudiant L1 Informatique • Disponible pour projets & stage
+                    </span>
+                    <h1>
+                        Je code mes premiers projets
+                        <span class="highlight">depuis mon téléphone.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Salut, moi c'est <strong>Charles</strong>. Je suis étudiant en première année d'informatique
+                        et je construis des sites web modernes ligne après ligne avec Acode, sans ordinateur.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn btn-primary">Voir mes projets</a>
+                        <a href="#contact" class="btn btn-outline">Me contacter</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <strong>100 %</strong>
+                            <span>Codé sur mobile</span>
+                        </div>
+                        <div class="stat">
+                            <strong>L1</strong>
+                            <span>Informatique</span>
+                        </div>
+                        <div class="stat">
+                            <strong>pas encore, je recherche un stage et des projets</strong>
+                            <span>Projets réalisés</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="phone-mockup" role="img" aria-label="Simulation d'éditeur de code mobile Acode">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="editor-bar">
+                                <div class="dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot gold"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="file-name">sharlDev.js</span>
+                                <button type="button" id="replay-btn" class="replay-btn">Rejouer</button>
+                            </div>
+                            <pre class="code-area"><code id="typing-code"></code><span class="cursor"></span></pre>
+                            <div class="editor-footer">
+                                <span>Acode • Mobile</span>
+                                <span class="accent-gold">Sécurisé & Responsive</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="phone" role="img" aria-label="Un éditeur de code sur téléphone qui écrit du JavaScript">
-                <div class="phone-bar">
-                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                    <span class="file">script.js</span>
+        <section class="section section-alt" id="apropos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">Mon parcours</span>
+                    <h2>À propos de moi</h2>
                 </div>
-                <pre class="code"><code id="code"></code><span class="cursor"></span></pre>
+
+                <div class="about-grid">
+                    <div class="card about-story reveal">
+                        <h3>Apprendre avec détermination</h3>
+                        <p>
+                            J'apprends l'informatique avec un seul outil : l'éditeur <strong>Acode</strong> sur mon téléphone.
+                            Cette contrainte m'a appris à être précis, patient et à chercher des solutions par moi-même.
+                        </p>
+                        <p>
+                            Je pratique <strong>HTML5, CSS3 et JavaScript</strong> à travers de vrais projets concrets.
+                            Mon objectif est de devenir développeur logiciel et de créer des applications utiles, rapides et fiables.
+                        </p>
+                    </div>
+
+                    <div class="about-pillars">
+                        <article class="card pillar reveal">
+                            <span class="pillar-num">01</span>
+                            <div>
+                                <h4>Rigueur & Précision</h4>
+                                <p>Coder sur un petit écran exige un code propre, structuré et sans erreurs inutiles.</p>
+                            </div>
+                        </article>
+                        <article class="card pillar reveal">
+                            <span class="pillar-num">02</span>
+                            <div>
+                                <h4>Design Responsive</h4>
+                                <p>Mes interfaces s'adaptent naturellement aux téléphones, tablettes et ordinateurs.</p>
+                            </div>
+                        </article>
+                        <article class="card pillar reveal">
+                            <span class="pillar-num">03</span>
+                            <div>
+                                <h4>Progression Continue</h4>
+                                <p>Chaque semaine, j'améliore mes bases en JavaScript, logique et bonnes pratiques web.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- À PROPOS -->
-        <section class="section" id="apropos">
-            <h2>À propos</h2>
-            <div class="about">
-                <p>
-                    J'apprends l'informatique avec un seul outil : l'éditeur Acode avec mon téléphone.
-                    Cette contrainte m'a appris à être précis, patient et à chercher des solutions.
-                </p>
-                <p>
-                    Je pratique HTML, CSS et JavaScript à travers de vrais projets.
-                    Mon objectif est de devenir développeur logiciel et de créer des applications utiles.
-                </p>
-                <ul class="facts">
-                    <li><strong>Études</strong> Informatique, 1re année</li>
-                    <li><strong>Outil</strong> Acode sur téléphone</li>
-                    <li><strong>Je cherche</strong> Un stage ou des projets pour progresser</li>
-                </ul>
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">Ce que je construis</span>
+                    <h2>Services & Réalisations</h2>
+                    <p class="section-sub">Des sites vitrines et outils web codés à la main avec soin.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="card project-card reveal">
+                        <div class="project-thumb thumb-green">
+                            <span class="thumb-label">Web Design</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Site Vitrine & Portfolio</h3>
+                            <p>Création de pages modernes, rapides et adaptées aux mobiles pour présenter votre activité.</p>
+                            <div class="tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>Responsive</span>
+                            </div>
+                            <a href="#contact" class="card-link">Demander un devis →</a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal">
+                        <div class="project-thumb thumb-gold">
+                            <span class="thumb-label">Application JS</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Calculatrice Interactive</h3>
+                            <p>Une calculatrice complète gérant les quatre opérations, les décimales et la division par zéro.</p>
+                            <div class="tags">
+                                <span>JavaScript</span>
+                                <span>Logique</span>
+                                <span>UI</span>
+                            </div>
+                            <a href="#contact" class="card-link">En savoir plus →</a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal">
+                        <div class="project-thumb thumb-navy">
+                            <span class="thumb-label">En cours</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Gestionnaire de Tâches</h3>
+                            <p>Application de liste de tâches avec sauvegarde locale dans le navigateur et interface épurée.</p>
+                            <div class="tags">
+                                <span>JavaScript</span>
+                                <span>LocalStorage</span>
+                            </div>
+                            <span class="card-status">Bientôt disponible</span>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- COMPÉTENCES -->
-        <section class="section" id="competences">
-            <h2>Compétences</h2>
-            <p class="intro">Mon niveau actuel, sans exagérer. Il progresse chaque semaine.</p>
-            <ul class="skills">
-                <li style="--niveau: 70%"><span>HTML</span><div class="bar"></div></li>
-                <li style="--niveau: 60%"><span>CSS</span><div class="bar"></div></li>
-                <li style="--niveau: 40%"><span>JavaScript</span><div class="bar"></div></li>
-                <li style="--niveau: 25%"><span>Git et GitHub</span><div class="bar"></div></li>
-            </ul>
-        </section>
+        <section class="section section-alt" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-tag">Parlons de votre projet</span>
+                    <h2>Me contacter</h2>
+                    <p>
+                        Une idée de site web, un besoin de collaboration ou une opportunité de stage ?
+                        Envoyez-moi un message directement via le formulaire ou par email.
+                    </p>
 
-        <!-- PROJETS -->
-        <section class="section" id="projets">
-            <h2>Projets</h2>
-            <ul class="projects">
-                <li class="project">
-                    <div>
-                        <h3>Ce portfolio</h3>
-                        <p>Un site responsive écrit à la main en HTML, CSS et JavaScript, entièrement sur téléphone.</p>
-                        <p class="tags">HTML, CSS, JavaScript</p>
+                    <div class="card info-box">
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <a href="mailto:charleskouassi3@mail.com" class="info-value">charleskouassi3@mail.com</a>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Réseaux</span>
+                            <div class="social-links">
+                                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#accueil" class="project-link">Voir le site</a>
-                </li>
-                <li class="project">
-                    <div>
-                        <h3>Calculatrice</h3>
-                        <p>Une calculatrice qui gère les quatre opérations, les décimales et la division par zéro.</p>
-                        <p class="tags">JavaScript, logique</p>
+                </div>
+
+                <form id="contact-form" class="card contact-form reveal" novalidate>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Ne pas remplir</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                     </div>
-                    <a href="calculatrice.html" class="project-link">Essayer</a>
-                </li>
-                <li class="project project-next">
-                    <div>
-                        <h3>Prochain projet</h3>
-                        <p>Une application de liste de tâches. En cours d'apprentissage.</p>
-                        <p class="tags">JavaScript, stockage local</p>
+
+                    <div class="form-group">
+                        <label for="nom">Votre nom</label>
+                        <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" maxlength="80" required>
                     </div>
-                </li>
-            </ul>
-        </section>
 
-        <!-- CONTACT -->
-        <section class="section" id="contact">
-            <h2>Me contacter</h2>
-            <p class="intro">
-                Une question, une idée, une opportunité ? Écris-moi à
-                <a href="mailto:kouassialaincharles3@gmail.com" class="mail">kouassialaincharles3@gmail.com</a>
-                ou utilise le formulaire.
-            </p>
+                    <div class="form-group">
+                        <label for="email">Votre email</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.com" maxlength="120" required>
+                    </div>
 
-            <form id="contact-form" class="form">
-                <label for="nom">Ton nom</label>
-                <input type="text" id="nom" required>
+                    <div class="form-group">
+                        <label for="message">Votre message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet ou votre besoin..." maxlength="1500" required></textarea>
+                    </div>
 
-                <label for="email">Ton email</label>
-                <input type="email" id="email" placeholder="exemple@email.com" required>
+                    <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+                        Envoyer le message
+                    </button>
 
-                <label for="message">Ton message</label>
-                <textarea id="message" rows="5" required></textarea>
-
-                <button type="submit" class="btn btn-main">Envoyer le message</button>
-                <p id="form-result" role="status"></p>
-            </form>
+                    <p id="form-result" class="form-result" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p>&copy; <span id="annee"></span> Charles Kouassi. Fait à la main avec Acode.</p>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#accueil" class="logo">
+                    <span class="logo-badge">&lt;/&gt;</span>
+                    <span>sharl<span class="accent-gold">Dev</span></span>
+                </a>
+                <p>Développeur en première année d'informatique. Codé à la main sur Acode.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#services">Projets</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <p class="copyright">
+                &copy; <span id="annee"></span> sharlDev — Charles Kouassi. Tous droits réservés.
+            </p>
+        </div>
     </footer>
 
     <script src="script.js"></script>

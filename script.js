@@ -1,86 +1,143 @@
-// ===== MENU SUR TÉLÉPHONE =====
-const boutonMenu = document.getElementById("menu-btn");
-const liensMenu = document.getElementById("nav-links");
+'use strict';
 
-boutonMenu.addEventListener("click", function () {
-    const ouvert = liensMenu.classList.toggle("ouvert");
-    boutonMenu.setAttribute("aria-expanded", ouvert);
-    boutonMenu.textContent = ouvert ? "Fermer" : "Menu";
-});
+const anneeEl = document.getElementById('annee');
+if (anneeEl) {
+    anneeEl.textContent = String(new Date().getFullYear());
+}
 
-// Ferme le menu quand on clique sur un lien
-liensMenu.querySelectorAll("a").forEach(function (lien) {
-    lien.addEventListener("click", function () {
-        liensMenu.classList.remove("ouvert");
-        boutonMenu.setAttribute("aria-expanded", "false");
-        boutonMenu.textContent = "Menu";
+const menuBtn = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+
+if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
-});
 
-// ===== ANNÉE AUTOMATIQUE =====
-document.getElementById("annee").textContent = new Date().getFullYear();
-
-// ===== CODE QUI S'ÉCRIT DANS LE TÉLÉPHONE =====
-const texteCode = [
-    'const nom = "Charles";',
-    'let niveau = 1;',
-    '',
-    'function apprendre() {',
-    '  niveau++;',
-    '  console.log("Je progresse !");',
-    '}',
-    '',
-    'apprendre();'
-].join("\n");
-
-const zoneCode = document.getElementById("code");
-
-// Ajoute des couleurs aux mots-clés et aux textes entre guillemets
-function colorer(texte) {
-    return texte
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/("[^"]*")/g, '<span class="s">$1</span>')
-        .replace(/\b(const|let|function)\b/g, '<span class="k">$1</span>');
+    navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
 }
 
-const reduireMouvement = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const typingEl = document.getElementById('typing-code');
+const replayBtn = document.getElementById('replay-btn');
 
-if (reduireMouvement) {
-    zoneCode.innerHTML = colorer(texteCode);
-} else {
-    let position = 0;
-    const minuteur = setInterval(function () {
-        position++;
-        zoneCode.innerHTML = colorer(texteCode.slice(0, position));
-        if (position >= texteCode.length) {
-            clearInterval(minuteur);
+const codeSample = `const sharlDev = {
+  auteur: "Charles Kouassi",
+  niveau: "1re année Info",
+  outil: "Acode sur téléphone",
+  securite: "XSS & Validation OK"
+};
+
+function lancerProjet() {
+  return "Prêt pour le web !";
+}`;
+
+let typingInterval = null;
+
+function playTypingAnimation() {
+    if (!typingEl) return;
+    clearInterval(typingInterval);
+    typingEl.textContent = '';
+    let index = 0;
+
+    typingInterval = setInterval(() => {
+        typingEl.textContent += codeSample.charAt(index);
+        index += 1;
+        if (index >= codeSample.length) {
+            clearInterval(typingInterval);
         }
-    }, 60);
+    }, 24);
 }
 
-// ===== FORMULAIRE DE CONTACT =====
-const formulaire = document.getElementById("contact-form");
-const resultat = document.getElementById("form-result");
+playTypingAnimation();
+if (replayBtn) {
+    replayBtn.addEventListener('click', playTypingAnimation);
+}
 
-formulaire.addEventListener("submit", function (event) {
-    event.preventDefault();
+const revealElements = document.querySelectorAll('.reveal');
 
-    const nom = document.getElementById("nom").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (nom === "" || email === "" || message === "") {
-        resultat.textContent = "Remplis tous les champs avant d'envoyer.";
-        return;
-    }
-
-    const destinataire = "charleskouassi160@gmail.com";
-    const sujet = encodeURIComponent("Message depuis ton portfolio");
-    const corps = encodeURIComponent(
-        "Nom : " + nom + "\nEmail : " + email + "\n\n" + message
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
     );
 
-    resultat.textContent = "Ouverture de ton application mail...";
-    window.location.href = "mailto:" + destinataire + "?subject=" + sujet + "&body=" + corps;
-});
+    revealElements.forEach((el) => observer.observe(el));
+} else {
+    revealElements.forEach((el) => el.classList.add('visible'));
+}
+
+const contactForm = document.getElementById('contact-form');
+const formResult = document.getElementById('form-result');
+let lastSubmitTime = 0;
+
+function showFormMessage(text, type) {
+    if (!formResult) return;
+    formResult.className = `form-result ${type}`;
+    formResult.textContent = text;
+}
+
+function isValidEmail(email) {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    return regex.test(email);
+}
+
+function containsSuspiciousTags(text) {
+    return /<[^>]*script|javascript:|on\w+=/i.test(text);
+}
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const honeypot = document.getElementById('website');
+        if (honeypot && honeypot.value.trim() !== '') {
+            return;
+        }
+
+        const now = Date.now();
+        if (now - lastSubmitTime < 5000) {
+            showFormMessage('Patiente quelques secondes avant de renvoyer un message.', 'error');
+            return;
+        }
+
+        const nom = document.getElementById('nom').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (nom.length < 2) {
+            showFormMessage('Merci d’indiquer un nom valide (au moins 2 caractères).', 'error');
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            showFormMessage('Adresse email invalide. Exemple : nom@domaine.com', 'error');
+            return;
+        }
+
+        if (message.length < 10) {
+            showFormMessage('Votre message est trop court (10 caractères minimum).', 'error');
+            return;
+        }
+
+        if (containsSuspiciousTags(nom) || containsSuspiciousTags(message)) {
+            showFormMessage('Caractères non autorisés détectés dans le formulaire.', 'error');
+            return;
+        }
+
+        lastSubmitTime = now;
+        showFormMessage(`Merci ${nom} ! Votre message a bien été validé et préparé pour sharlDev.`, 'success');
+        contactForm.reset();
+    });
+}
